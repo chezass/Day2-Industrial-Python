@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 from decimal import Decimal
 
+# Decimal, а не float, чтобы не было ошибок округления дденежных средств
 @dataclass(frozen=True)
 class Product:
     product_id: int
@@ -15,6 +16,7 @@ class Product:
         if self.unit_price < 0:
             raise ValueError("Цена не может быть отрицательной")
 
+# frozen=True - товар и позиция не меняются местами после создания
 @dataclass(frozen=True)
 class OrderItem:
     product: Product
@@ -31,6 +33,7 @@ class OrderItem:
 @dataclass
 class Order:
     order_id: int
+    # default_factory=list, чтобы у каждого заказа был свой список items
     items: list[OrderItem] = field(default_factory=list)
 
     def __post_init__(self) -> None:

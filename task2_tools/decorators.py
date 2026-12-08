@@ -8,6 +8,7 @@ R = TypeVar("R")
 
 def timed(func: Callable[P, R]) -> Callable[P, R]:
     """Печатает время выполнения функции."""
+    # wraps сохраняет __name__ и docstring оригинальной функции
     @wraps(func)
     def wrapper(*args: P.args, **kwargs: P.kwargs) -> R:
         started = perf_counter()
@@ -19,6 +20,7 @@ def timed(func: Callable[P, R]) -> Callable[P, R]:
 
     return wrapper
 
+# Фабрика декоратора: сначала принимает параметры, а затем оборачивает функцию
 def retry(
     attempts: int = 3,
     base_delay: float = 0.5,

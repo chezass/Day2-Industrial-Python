@@ -27,6 +27,7 @@ class Sale:
     def revenue(self) -> Decimal:
         return self.unit_price * self.quantity
 
+# ABC + abstractedmethod не дает создать форматтер без реализации format()
 class ReportFormatter(ABC):
     @abstractmethod
     def format(self, sales: list[Sale]) -> str:
@@ -80,6 +81,7 @@ class ReportWriter:
             raise RuntimeError("ReportWriter нужно использовать внутри with")
         self._file.write(text)
 
+    # Возвращаем False, чтобы исключения внутри with не подавлялись 
     def __exit__(self, exc_type, exc_value, traceback) -> bool:
         if self._file is not None:
             self._file.close()

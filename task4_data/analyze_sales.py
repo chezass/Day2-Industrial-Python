@@ -2,6 +2,7 @@ from pathlib import Path
 
 import matplotlib
 
+# Agg-бэкенд, чтобы графики сохранялись в файлы без открытия окна
 matplotlib.use("Agg")  # Сохраняем графики в файлы, не открывая окно.
 import matplotlib.pyplot as plt
 import numpy as np
@@ -16,6 +17,7 @@ def main() -> None:
     # NumPy векторно вычисляет выручку для всех строк.
     units = sales["units"].to_numpy(dtype=np.int64)
     prices = sales["unit_price"].to_numpy(dtype=np.float64)
+    # Векторное умножение через NumPy быстрее, чем цикл по строкам
     sales["revenue"] = np.round(units * prices, 2)
 
     print("Первые строки с выручкой:")
